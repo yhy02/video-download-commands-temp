@@ -1,0 +1,37 @@
+下载一个 B 站视频：
+cd /d D:\BBDown
+BBDown "https://www.bilibili.com/video/BVxxxxxx"
+ffmpeg -i input.mp4 -r 60 -vf scale=1920:1080 output.mp4  #转成 OpenPose 标准格式
+ffmpeg -i input.mp4 -vf fps=5 frames/img_%05d.jpg   #抽帧做 YOLO 训练
+
+BBDown批量下载列表文件:
+cd /d D:\BBDown
+D:\Tools\BBDown\"list".txt
+CMD 批处理（最稳）:
+for /f "delims=" %i in (list.txt) do BBDown "%i"
+
+指定下载目录（强烈推荐）:
+比如你要放到：D:\FencingVideos\Original
+BBDown --batch list.txt --work-dir D:\FencingVideos\Original
+BBDown --batch list.txt --work-dir D:\FencingVideos\Original -q max
+
+youtube下载最高画质:
+1.	"https://www.youtube.com/watch?v=xxxxxxxx"
+bv*：最佳视频流
+ba：最佳音频流
+/b：如果没有分离流，则下载最佳单文件
+2.yt-dlp -f "bestvideo+bestaudio" --merge-output-format mp4 "https://www.youtube.com/watch?v=xxxxxxxx"
+直接下在到：/media/yhy/新加卷1/tmp_download：
+命令：/home/yhy/.local/bin/yt-dlp -f "bestvideo+bestaudio" --merge-output-format mp4 -o "/media/yhy/新加卷1/tmp_download/%(title)s.%(ext)s" "https://xxxxxxxxxx"
+
+
+批量下载:
+yt-dlp -a "/media/yhy/新加卷1/list.txt" -f "bv*+ba/b" --merge-output-format mp4 -P "/media/yhy/新加卷1/tmp_download" -o "%(title)s.%(ext)s"
+
+建立：D:\yt-dlp\list.txt
+yt-dlp -a list.txt -f "bv*+ba/b" --merge-output-format mp4
+yt-dlp -a list.txt -f "bv*+ba/b" --merge-output-format mp4 -P D:\FencingVideos
+
+专门下载 YouTube 上的击剑比赛，固定使用这一条：
+建立：D:\FencingVideo\文件名(%(title)s.%(ext)s)
+yt-dlp -a list.txt -f "bv*+ba/b" --merge-output-format mp4 -o "D:\FencingVideo\%(title)s.%(ext)s"   "/media/yhy/新加卷1/tmp_download"
