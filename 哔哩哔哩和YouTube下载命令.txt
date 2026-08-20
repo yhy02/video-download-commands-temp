@@ -35,3 +35,12 @@ yt-dlp -a list.txt -f "bv*+ba/b" --merge-output-format mp4 -P D:\FencingVideos
 专门下载 YouTube 上的击剑比赛，固定使用这一条：
 建立：D:\FencingVideo\文件名(%(title)s.%(ext)s)
 yt-dlp -a list.txt -f "bv*+ba/b" --merge-output-format mp4 -o "D:\FencingVideo\%(title)s.%(ext)s"   "/media/yhy/新加卷1/tmp_download"
+
+===== Ubuntu 击剑 1080p（2026-08-20 实测，需代理 7897）=====
+升级 yt-dlp：python3 -m pip install -U yt-dlp
+
+单条 YouTube 1080p（比赛目录）：
+PROXY=http://127.0.0.1:7897 OUT_DIR="/media/yhy/新加卷1/Fencing_Source_Videos/Fencing_Source_Videos/Fencing_Source_Videos/Competition_比赛视频" bash "/home/yhy/FencingAI/00_Project_程序源码/VideoReviewer_视频审核/videos/tools/download_fencing_video.sh" "https://www.youtube.com/watch?v=VIDEO_ID"
+
+手写等价命令：
+/home/yhy/.local/bin/yt-dlp --proxy http://127.0.0.1:7897 --extractor-args "youtube:player_client=tv_embedded" --retries 10 --fragment-retries 20 -f "bestvideo[height<=1080][vcodec^=avc1]+bestaudio[acodec^=mp4a]/bestvideo[height<=1080]+bestaudio/best" --merge-output-format mp4 --postprocessor-args "ffmpeg:-c:v libx264 -preset fast -crf 20 -c:a aac -b:a 192k -movflags +faststart" -o "/media/yhy/新加卷1/Fencing_Source_Videos/Fencing_Source_Videos/Fencing_Source_Videos/Competition_比赛视频/%(title)s [%(id)s].%(ext)s" "https://www.youtube.com/watch?v=VIDEO_ID"
